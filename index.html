@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIARY MEMORY 💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(255,182,193,0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255,105,180,0.3) 0%, transparent 50%);
+            z-index: -1;
+            animation: galaxyFloat 20s ease-in-out infinite;
+        }
+
+        @keyframes galaxyFloat {
+            0%,100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        .header {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 8px 32px rgba(255,182,193,0.3);
+            position: fixed; width: 100%; top: 0; z-index: 1000;
+        }
+
+        .navbar {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1rem 5%; max-width: 1200px; margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem; font-weight: 700;
+            background: linear-gradient(45deg, #ff6b9d, #c44569);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+
+        .game-main { padding-top: 100px; min-height: 100vh; }
+        .game-section { padding: 4rem 0; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+
+        .game-title {
+            font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 700;
+            margin-bottom: 1rem; color: #fff; text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            background: linear-gradient(45deg, #ff6b9d, #c44569);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+
+        .score {
+            text-align: center; font-size: 1.5rem; color: #ff6b9d;
+            font-weight: 700; margin-bottom: 3rem; background: rgba(255,255,255,0.9);
+            padding: 1rem 2rem; border-radius: 50px; display: inline-block;
+        }
+
+        .question-container { display: flex; justify-content: center; padding: 2rem 0; }
+        .question-card {
+            background: rgba(255,255,255,0.95); backdrop-filter: blur(20px);
+            border-radius: 30px; padding: 3rem; max-width: 600px;
+            width: 100%; box-shadow: 0 20px 60px rgba(255,107,157,0.3);
+        }
+
+        .question-number { color: #ff6b9d; font-size: 1.1rem; margin-bottom: 1rem; font-weight: 600; }
+        #questionText { font-size: 2rem; color: #333; margin-bottom: 2rem; text-align: center; line-height: 1.3; }
+
+        .options { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2rem; }
+        .option-btn {
+            padding: 1.5rem; border: 2px solid rgba(255,107,157,0.3);
+            background: rgba(255,255,255,0.7); border-radius: 20px;
+            font-size: 1.2rem; cursor: pointer; transition: all 0.3s;
+            font-weight: 500;
+        }
+        .option-btn:hover:not(:disabled) {
+            background: linear-gradient(45deg, #ff9a9e, #ff6b9d);
+            color: white; transform: translateY(-3px);
+        }
+        .option-btn.correct {
+            background: linear-gradient(45deg, #ff9a9e, #ff6b9d) !important;
+            color: white !important;
+        }
+        .option-btn.wrong { background: #ffcccc !important; color: #666 !important; }
+
+        .btn { padding: 1rem 2rem; border: none; border-radius: 50px; font-size: 1.1rem;
+            font-weight: 600; cursor: pointer; transition: all 0.3s; text-decoration: none; display: inline-block; }
+        .btn-primary { background: linear-gradient(45deg, #ff6b9d, #c44569); color: white; }
+
+        /* GALERI FOTO */
+        .memory-photos { padding: 4rem 0; animation: fadeIn 1s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .memory-title {
+            font-size: 2.5rem; text-align: center; margin-bottom: 3rem;
+            background: linear-gradient(45deg, #ff6b9d, #c44569);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .photos-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem; margin: 3rem 0;
+        }
+        .photo-card {
+            position: relative; background: rgba(255,255,255,0.95);
+            border-radius: 25px; overflow: hidden; box-shadow: 0 20px 60px rgba(255,107,157,0.3);
+            transition: all 0.5s; transform: scale(0.95); opacity: 0.7;
+        }
+        .photo-card.unlocked {
+            transform: scale(1.02); opacity: 1;
+            box-shadow: 0 30px 80px rgba(255,107,157,0.5);
+            animation: unlockGlow 1s ease-out;
+        }
+        @keyframes unlockGlow {
+            0% { box-shadow: 0 20px 60px rgba(255,107,157,0.3); }
+            50% { box-shadow: 0 30px 80px rgba(255,107,157,0.7); }
+            100% { box-shadow: 0 30px 80px rgba(255,107,157,0.5); }
+        }
+        .photo-card img {
+            width: 100%; height: 300px; object-fit: cover; opacity: 0.8;
+            transition: opacity 0.5s;
+        }
+        .photo-overlay {
+            position: absolute; bottom: 0; left: 0; right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: white; padding: 2rem; text-align: center;
+        }
+        .locked { font-size: 1.2rem; color: #ff6b9d; font-weight: 700; text-align: center; padding: 2rem; }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="logo">🌸 WELCOME TO DIARY ★</div>
+        </nav>
+    </header>
+
+    <main class="game-main">
+        <section class="game-section">
+            <div class="container">
+                <h1 class="game-title">Seberapa Tau Kamu? 🌸💖</h1>
+                <div class="score">Skor: <span id="skor">0</span>/5</div>
+
+                <!-- QUESTION -->
+                <div id="questionArea" class="question-container">
+                    <div class="question-card">
+                        <div class="question-number">Pertanyaan <span id="questionNum">1</span>/5</div>
+                        <h2 id="questionText">Loading...</h2>
+                        <div id="options" class="options"></div>
+                        <button id="nextBtn" class="btn btn-primary" disabled>➡️ Selanjutnya</button>
+                    </div>
+                </div>
+
+                <!-- GALERI FOTO -->
+                <div id="galeri" class="memory-photos" style="display:none;">
+                    <h2 class="memory-title">📸 <span id="unlockCount">0</span>/5 YEAY ASIK KAMU BENER</h2>
+                    <div class="photos-grid">
+                        <div class="photo-card" data-score="1">
+                            <img src="foto1.jpeg" alt="Smilee" onerror="this.src='https://via.placeholder.com/400x300/ff69b4/fff?text=Foto+1'">
+                            <div class="photo-overlay">
+                                <h3>🌸 Smilee! #1</h3><p>Seneng Banget Ya Poto Ama Artis!</p>
+                            </div>
+                        </div>
+                        <div class="photo-card" data-score="2">
+                            <img src="foto2.jpeg" alt="EWH" onerror="this.src='https://via.placeholder.com/400x300/ff1493/fff?text=Foto+2'">
+                            <div class="photo-overlay">
+                                <h3>✨ EWHHH! #2</h3><p>Dia Minta Di Balikin Ke Mantan Nya Terus!</p>
+                            </div>
+                        </div>
+                        <div class="photo-card" data-score="3">
+                            <img src="foto3.jpeg" alt="Pusing Pala Barbie" onerror="this.src='https://via.placeholder.com/400x300/c71585/fff?text=Foto+3'">
+                            <div class="photo-overlay">
+                                <h3>💖 Pusing Pala Barbie #3</h3><p>Heran Secakep Kita Kok Jomblo Ya??</p>
+                            </div>
+                        </div>
+                        <div class="photo-card" data-score="4">
+                            <img src="foto4.jpeg" alt="Wleee" onerror="this.src='https://via.placeholder.com/400x300/db7093/fff?text=Foto+4'">
+                            <div class="photo-overlay">
+                                <h3>🌹 Wleee #4</h3><p>When Ya Double Date!</p>
+                            </div>
+                        </div>
+                        <div class="photo-card" data-score="5">
+                            <img src="foto5.jpeg" alt="Aumm" onerror="this.src='https://via.placeholder.com/400x300/ff1493/fff?text=Foto+5'">
+                            <div class="photo-overlay">
+                                <h3>🌟 Huftt</h3><p>DIA LAGI DIA LAGI HUFT!!</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="text-align:center; margin-top:3rem;">
+                        <button onclick="location.reload()" class="btn btn-primary" style="font-size:1.2rem;padding:1.2rem 3rem;">🔄 Main Lagi</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const pertanyaan = [
+            {question: "Warna Favorit?", options: ["💕 Pink", "🌞 Kuning", "💜 Biru", "⭐ Hitam"], correct: 0},
+            {question: "Daerah Favorit Main?", options: ["🌸 Depok", "⭐ Jakarta", "💖 Bogor", "🌙 Bandung"], correct: 2},
+            {question: "Minuman Favorit?", options: ["💖 Matcha", "☕ Kopi", "🍫 Coklat", "🍓 Strawberry"], correct: 1},
+            {question: "Tempat favorit?", options: ["🏖️ Pantai", "⛰️ Gunung", "🛍️ Mall", "🌊 Curug"], correct: 0},
+            {question: "Apa Yang Bikin Bahagia?", options: ["💖 Jalan Jalan", "⭐ Cowo", "💰 Uang", "🍰 Kue"], correct: 2}
+        ];
+
+        let currentQuestion = 0, skor = 0;
+        const els = {
+            skor: document.getElementById('skor'),
+            questionArea: document.getElementById('questionArea'),
+            galeri: document.getElementById('galeri'),
+            questionText: document.getElementById('questionText'),
+            options: document.getElementById('options'),
+            nextBtn: document.getElementById('nextBtn'),
+            questionNum: document.getElementById('questionNum'),
+            unlockCount: document.getElementById('unlockCount')
+        };
+
+        function loadQuestion() {
+            const q = pertanyaan[currentQuestion];
+            els.questionText.textContent = q.question;
+            els.questionNum.textContent = currentQuestion + 1;
+            els.skor.textContent = skor;
+            els.options.innerHTML = '';
+            q.options.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.textContent = opt;
+                btn.onclick = () => selectOption(i);
+                els.options.appendChild(btn);
+            });
+            els.nextBtn.disabled = true;
+        }
+
+        function selectOption(selected) {
+            const q = pertanyaan[currentQuestion];
+            Array.from(els.options.children).forEach((btn, i) => {
+                btn.disabled = true;
+                if (i === q.correct) {
+                    btn.classList.add('correct');
+                } else if (i === selected && i !== q.correct) {
+                    btn.classList.add('wrong');
+                }
+            });
+            if (selected === q.correct) skor++;
+            els.nextBtn.disabled = false;
+        }
+
+        els.nextBtn.onclick = () => {
+            currentQuestion++;
+            if (currentQuestion < pertanyaan.length) {
+                loadQuestion();
+            } else {
+                els.questionArea.style.display = 'none';
+                els.galeri.style.display = 'block';
+                els.unlockCount.textContent = skor;
+                document.querySelectorAll('.photo-card').forEach(card => {
+                    if (skor >= parseInt(card.dataset.score)) {
+                        card.classList.add('unlocked');
+                    }
+                });
+            }
+        };
+
+        loadQuestion();
+    </script>
+</body>
+</html>

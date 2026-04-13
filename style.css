@@ -1,0 +1,44 @@
+/* Tambah di akhir file style.css */
+.photos-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem; margin: 3rem 0;
+}
+
+.photo-card {
+    position: relative; background: rgba(255,255,255,0.95);
+    border-radius: 25px; overflow: hidden; box-shadow: 0 20px 60px rgba(255,107,157,0.3);
+    transition: all 0.5s; transform: scale(0.95); opacity: 0.7;
+}
+
+.photo-card.unlocked {
+    transform: scale(1.02); opacity: 1;
+    box-shadow: 0 30px 80px rgba(255,107,157,0.5);
+    animation: unlockGlow 1s ease-out;
+}
+
+@keyframes unlockGlow {
+    0% { box-shadow: 0 20px 60px rgba(255,107,157,0.3); }
+    50% { box-shadow: 0 30px 80px rgba(255,107,157,0.7); }
+    100% { box-shadow: 0 30px 80px rgba(255,107,157,0.5); }
+}
+
+.photo-card img {
+    width: 100%; height: 300px; object-fit: cover; opacity: 0.8;
+    transition: opacity 0.5s;
+}
+
+.photo-overlay {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.8));
+    color: white; padding: 2rem; text-align: center;
+}
+
+.locked {
+    font-size: 1.2rem; color: #ff6b9d; font-weight: 700;
+}
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+.game-header { text-align: center; margin-bottom: 4rem; }
+.memory-title { font-size: 2.5rem; margin-bottom: 2rem; }
+.memory-photos { animation: fadeIn 1s ease-out; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
